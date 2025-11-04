@@ -1,0 +1,20 @@
+{
+  "album": {
+    "default": "https://picsum.photos/seed/1/300/300"
+  },
+  "artist": {
+    "default": "https://picsum.photos/seed/2/128/128"
+  },
+  "avatar": {
+    "default": "https://picsum.photos/seed/3/80/80"
+  },
+  "song": {
+    "default": "/images/music.webp"
+  },
+  "playlist": {
+    "default": "/images/music.webp"
+  },
+  "landing": {
+    "background": "/images/landing-background.png"
+  }
+}

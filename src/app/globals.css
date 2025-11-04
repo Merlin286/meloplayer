@@ -1,0 +1,166 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif; /* Updated to use Inter via var(--font-inter) */
+}
+
+@layer base {
+  html, body, #__next {
+    @apply h-full; /* Ensure full height for layout calculations */
+  }
+
+  :root {
+    /* Light Theme - MeloPlayer Style */
+    --background: 0 0% 100%; /* White */
+    --foreground: 228 12% 20%; /* Dark blue/purple text */
+    --card: 0 0% 97%; /* Off-white */
+    --card-foreground: 228 12% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 228 12% 20%;
+    --primary: 197 65% 48%; /* Vibrant Cyan-Blue for light theme */
+    --primary-foreground: 0 0% 100%; /* White */
+    --secondary: 220 30% 92%; /* Very light grayish blue */
+    --secondary-foreground: 197 60% 35%; /* Darker blue text on secondary */
+    --muted: 220 20% 94%; /* Light gray-blue */
+    --muted-foreground: 220 15% 50%; /* Medium gray-blue */
+    --accent: 260 70% 60%; /* Vibrant Violet for light theme */
+    --accent-foreground: 0 0% 100%; /* White on accent */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 25% 88%;
+    --input: 220 25% 88%;
+    --ring: 197 65% 48%; /* Primary blue for rings */
+    --chart-1: 197 65% 48%; /* Blue */
+    --chart-2: 260 70% 60%; /* Violet */
+    --chart-3: 40 90% 60%;  /* Orange/Yellow as tertiary */
+    --chart-4: 300 85% 65%; /* Magenta */
+    --chart-5: 340 90% 65%; /* Pink/Rose */
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%; /* Slightly off-white */
+    --sidebar-foreground: 228 12% 20%; /* Dark blue/purple text */
+    --sidebar-primary: 197 65% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 30% 93%; /* Light blue for hover */
+    --sidebar-accent-foreground: 197 65% 48%; /* Primary blue for text on hover */
+    --sidebar-border: 220 20% 86%;
+    --sidebar-ring: 197 65% 48%;
+
+    --gradient-middle-active-song: 228 65% 70%; /* Light Blue-Violet for light theme active song */
+  }
+
+  .dark {
+    /* Dark Theme - MeloPlayer Style (Blue-Violet Combo) */
+    --background: 228 12% 10%; /* Very dark, slightly desaturated blue/purple */
+    --foreground: 210 20% 95%; /* Off-white with a slight blue tint for text */
+    --card: 228 12% 13%; /* Slightly lighter than background */
+    --card-foreground: 210 20% 95%;
+    --popover: 228 12% 9%; /* Darker popover */
+    --popover-foreground: 210 20% 95%;
+    --primary: 197 71% 52%; /* Vibrant Cyan-Blue (#29ABE2) */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
+    --secondary: 220 15% 25%; /* Muted dark blue */
+    --secondary-foreground: 210 15% 85%; /* Light grayish blue for text on secondary */
+    --muted: 220 15% 20%; /* Darker Muted Blue */
+    --muted-foreground: 220 10% 60%; /* Grayish blue for text on muted */
+    --accent: 260 75% 65%; /* Vibrant Violet (#8A4DFF) */
+    --accent-foreground: 0 0% 100%; /* White text on accent */
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 228 10% 20%; /* Subtle border, slightly lighter than card */
+    --input: 228 10% 20%;
+    --ring: 260 75% 65%; /* Violet for rings */
+    --chart-1: 197 71% 52%; /* Blue */
+    --chart-2: 260 75% 65%; /* Violet */
+    --chart-3: 40 90% 60%;  /* Orange/Yellow */
+    --chart-4: 300 85% 65%; /* Magenta */
+    --chart-5: 340 90% 65%; /* Pink/Rose */
+
+    --sidebar-background: 228 12% 8%; /* Even darker for sidebar */
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 197 71% 52%; /* Blue */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 10% 15%; /* Darker accent for sidebar hover */
+    --sidebar-accent-foreground: 260 75% 75%; /* Lighter Violet for text on sidebar accent */
+    --sidebar-border: 228 10% 18%;
+    --sidebar-ring: 260 75% 65%;
+
+    --gradient-middle-active-song: 228 70% 60%; /* Blue-Violet for dark theme active song */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground tracking-normal;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tight;
+  }
+}
+
+@layer utilities {
+  @keyframes pulse-icon {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+  }
+  .animate-pulse-icon {
+    animation: pulse-icon 1.5s infinite ease-in-out;
+  }
+
+  /* For horizontal scroll */
+   .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  /* New animation for queue background */
+  @keyframes queueGradientMotion {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-queue-gradient {
+    background: linear-gradient(
+      -45deg,
+      hsl(var(--primary) / 0.1),
+      hsl(var(--accent) / 0.1),
+      hsl(var(--background) / 0.95),
+      hsl(var(--primary) / 0.05)
+    );
+    background-size: 300% 300%;
+    animation: queueGradientMotion 25s ease infinite;
+  }
+
+  /* Animations for "How it Works" section */
+  .step-circle {
+    background-color: transparent;
+    border-color: hsl(var(--border));
+    color: hsl(var(--muted-foreground));
+  }
+  .step-line {
+    transform: scaleX(0);
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%) skewX(-15deg); }
+    100% { transform: translateX(100%) skewX(-15deg); }
+  }
+  .animate-shimmer {
+    animation: shimmer 2.5s infinite;
+  }
+}
